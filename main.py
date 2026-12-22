@@ -42,8 +42,7 @@ def config_rogue(ap, channel):
     ip, mask, gw, dns = ap.ifconfig()
     if DNS!="":
         dns=DNS
-    ap.ifconfig((ip, mask, gw, dns))
-    ap.active(True)
+        ap.ifconfig((ip, mask, gw, dns))
 
 def show_ap_configs(ap):
     bssid = get_mac_str(ap.config("mac"))
@@ -78,6 +77,7 @@ def main():
 
 
     ap = network.WLAN(network.WLAN.IF_AP)
+    ap.active(True)
     config_rogue(ap, channel)
     show_ap_configs(ap)
 
